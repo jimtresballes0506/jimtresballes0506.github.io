@@ -80,14 +80,16 @@
           <li><a href="https://jimtresballes0506.github.io/portfolio-index/">Live demos</a></li>
         </ul>
       </div>
-      <form id="form" novalidate>
+      <form id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label for="f-name">Name</label>
         <input id="f-name" name="name" autocomplete="name" required>
         <label for="f-email">Email</label>
         <input id="f-email" name="email" type="email" autocomplete="email" required>
         <label for="f-msg">Message</label>
         <textarea id="f-msg" name="message" rows="5" required></textarea>
-        <button class="btn" type="submit">Write email</button>
+        <button class="btn" type="submit" id="send">Send message</button>
         <p class="status" id="status" aria-live="polite"></p>
       </form>
     </div>

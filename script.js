@@ -167,17 +167,37 @@
   }, { rootMargin: '-40% 0px -55% 0px' });
   ['work', 'about', 'timeline', 'contact'].forEach(id => navObs.observe(document.getElementById(id)));
 
-  // ---- Contact form: opens the visitor's email app with the message filled in ----
-  $('#form').addEventListener('submit', e => {
+  // ---- Contact form ----
+  // On Netlify the message is stored by Netlify Forms and emailed to you.
+  // Anywhere else (GitHub Pages, local files) the POST fails, so it falls back
+  // to opening the visitor's email app with the message filled in.
+  $('#form').addEventListener('submit', async e => {
     e.preventDefault();
-    const el = e.target.elements, status = $('#status');
+    const f = e.target, el = f.elements, status = $('#status'), btn = $('#send');
     const name = el['name'].value.trim(), email = el['email'].value.trim(), msg = el['message'].value.trim();
     if (!name || !msg || !email || !el['email'].checkValidity()) {
       status.textContent = 'Please fill in your name, a valid email and a message.';
       return;
     }
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    let sent = false;
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(f)).toString()
+      });
+      sent = res.ok && location.protocol.startsWith('http');
+    } catch (err) { sent = false; }
+    btn.disabled = false;
+    if (sent) {
+      f.reset();
+      status.textContent = 'Thanks, your message was sent. I’ll reply by email.';
+      return;
+    }
     const href = `mailto:${EMAIL}?subject=${encodeURIComponent('Hello from ' + name)}&body=${encodeURIComponent(msg + '\n\n' + name + ' (' + email + ')')}`;
-    status.innerHTML = `Your email app should open with this message. If it doesn't, write to <a href="${href}">${EMAIL}</a>.`;
+    status.innerHTML = `Opening your email app with this message. If nothing opens, write to <a href="${href}">${EMAIL}</a>.`;
     location.href = href;
   });
 
