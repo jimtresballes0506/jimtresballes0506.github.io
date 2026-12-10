@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jim Tresballes portfolio</title>
+<meta name="claude:search" content="A clean, minimal portfolio website for a web developer and AI workflow automation builder. Visitors browse selected projects with tech stacks and GitHub links, read an about section with skills, scan a timeline of projects by year and send a message from a contact form. White pages, black type and concrete-grey panels with one yellow accent, drawn like an architect's monograph with a system diagram in the header.">
+<meta name="description" content="Jim Tresballes — web developer and AI workflow automation builder. PHP, JavaScript, Python and MySQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top band">
+  <a class="mark" href="#top" aria-label="Home">JT</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero band">
+    <div class="intro">
+      <h1>Jim Tresballes builds web apps and AI workflows that cut manual work.</h1>
+      <div class="lede">
+        <p>Web developer working in PHP, JavaScript, Python and MySQL. I fix and maintain web apps, and I connect Make, n8n, REST APIs and LLMs into workflows with error handling, privacy guardrails and plain-English SOPs.</p>
+        <p class="cta">
+          <a class="btn" href="#work">See selected work</a>
+          <a class="link" href="https://github.com/jimtresballes0506">GitHub profile</a>
+        </p>
+      </div>
+    </div>
+    <figure class="plan">
+      <div class="fig" id="diagram" role="img" aria-label="Diagram: an incoming email or webhook passes through PII redaction, then AI steps classify it, draft a reply or log an error, and the results go to a Slack alert, a human review queue or a Notion task."></div>
+      <figcaption>Fig. 1 How my automations run: personal data is masked before the AI sees it, and a person approves anything that gets sent.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" id="work">
+    <div class="head">
+      <h2>Selected work</h2>
+      <p><a class="link" href="https://github.com/jimtresballes0506?tab=repositories">All 17 repositories on GitHub</a></p>
+    </div>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <section class="band grey" id="about">
+    <div class="about">
+      <div>
+        <h2>About</h2>
+        <p>I build reliable web applications and AI workflows that reduce manual work for operations teams. On the web side I fix bugs, improve forms and maintain PHP, JavaScript, Python and MySQL apps, from hotel booking systems to RFID room access.</p>
+        <p>On the automation side I connect Make, n8n, REST APIs, webhooks and LLMs, with retries, PII redaction, human approval before anything is sent, and SOPs that nontechnical teams can follow on their own.</p>
+      </div>
+      <dl class="skills" id="skills"></dl>
+    </div>
+  </section>
+
+  <section class="band" id="timeline">
+    <div class="head">
+      <h2>Timeline</h2>
+      <p>When each project started, from my GitHub history.</p>
+    </div>
+    <ol class="jobs" id="jobs"></ol>
+  </section>
+
+  <section class="band dark" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Have a manual workflow to fix?</h2>
+        <p>Whether it's a website issue or a process you want to automate safely, tell me how it works today and what you'd like to improve.</p>
+        <p class="email"><a href="mailto:jimtresballes0506@gmail.com">jimtresballes0506@gmail.com</a></p>
+        <ul class="social">
+          <li><a href="https://github.com/jimtresballes0506">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jim-tresballes-4076b1279/">LinkedIn</a></li>
+          <li><a href="https://jimtresballes0506.github.io/portfolio-index/">Live demos</a></li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" rows="5" required></textarea>
+        <button class="btn" type="submit">Write email</button>
+        <p class="status" id="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <span>© <span id="year"></span> Jim Tresballes</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
